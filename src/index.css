@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+:root {
+  --page: #e4c3c8;
+  --wall: #f8e6ec;
+  --cream: #fbf3f5;
+  --accent: #d8738c;
+  --ink: #3b2530;
+  --dark: #2a1820;
+  --muted: rgba(59, 37, 48, 0.58);
+  --price: #7a1d3a;
+  --current-bar: #8b2a46;
+  --addon: #e2557c;
+  --title-dot: #b0244a;
+  --ml-fill: #a83a5a;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-push: cubic-bezier(0.65, 0, 0.25, 1);
+  --u: min(1vw, 1.6vh);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--page);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: var(--page);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* Typography utilities */
+.font-ruqaa {
+  font-family: 'Aref Ruqaa', serif;
+  line-height: 1.35;
+}
+
+.font-arabic {
+  font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Builder reveal & pour transitions */
+.bb-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+}
+
+.bb-ready .bb-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bb-fx {
+  transition: opacity 0.28s var(--ease);
+}
+
+.bb-pouring .bb-fx {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.bb-btn-pill {
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.bb-btn-pill:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(42, 24, 32, 0.26);
+}
+
+.bb-round-btn {
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.bb-round-btn:hover:not(:disabled) {
+  transform: scale(1.07);
+  background-color: #ffffff;
+}
+
+/* Video edge fades for aspect extremes */
+.bb-fade-lr {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+.bb-fade-tb {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 10%,
+    black 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 10%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+/* Anatomy row entrance */
+@keyframes bbLineGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes bbTextSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.bb-line-enter {
+  transform-origin: left center;
+  animation: bbLineGrow 0.7s var(--ease) both;
+}
+
+.bb-text-enter {
+  animation: bbTextSlideIn 0.65s var(--ease) 0.1s both;
+}
+
+/* Serving progress fill */
+@keyframes bbServingProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bb-serving-bar {
+  transform-origin: right center;
+  animation: bbServingProgress 3.2s linear 0.4s forwards;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01s !important;
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+  }
+}

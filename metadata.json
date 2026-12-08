@@ -1,0 +1,6 @@
+{
+  "name": "بيري بيل كريمري — صانع البارفيه والمتجر",
+  "description": "تجربة تفاعلية لصنع برطمان البارفيه بالزبادي اليوناني والفواكه الطازجة مع متجر متكامل بأسعار مصرية وخيارات دفع محلية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
